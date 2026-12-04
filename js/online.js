@@ -5,7 +5,7 @@ let sb = null;
 export async function client() {
   if (sb) return sb;
   if (!ONLINE_READY()) throw new Error('offline');
-  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.119.0');
   sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   return sb;
 }
