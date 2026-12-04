@@ -194,7 +194,7 @@ function renderTip() {
 }
 
 // ---------- Online oyun ----------
-let unwatchGame = null, tickTimer = null, lastTimeoutCall = 0;
+let unwatchGame = null, tickTimer = null, lastTimeoutCall = 0, gameSeq = 0;
 async function enterOnlineGame(gameId) {
   try {
     clearTimeout(botTimer);
@@ -206,7 +206,16 @@ async function enterOnlineGame(gameId) {
     G.state = mergeView(game.public_state, G.priv, G.me);
     startGameScreen();
     unwatchGame = await online.watchGame(gameId, {
-      onGame: g => { G.game = g; if (g.public_state) refreshOnline(); },
+      onGame: async g => {
+        // Açık durumla birlikte özel görünüm de yeniden alınır (Realtime olaylarının sırası garanti değil)
+        const seq = ++gameSeq;
+        let priv = null;
+        try { priv = await online.getPrivate(gameId); } catch {}
+        if (seq !== gameSeq || !G || !G.online) return;   // daha yeni bir güncelleme geldi
+        G.game = g;
+        if (priv) G.priv = priv.view;
+        if (g.public_state) refreshOnline();
+      },
       onPrivate: p => { if (p.seat === G.me) { G.priv = p.view; refreshOnline(); } },
       onPlayers: async () => {
         const ps = await online.lobbyPlayers(gameId);
@@ -298,6 +307,10 @@ function afterAction() {
 function schedule() {
   clearTimeout(botTimer);
   const st = G.state;
+  // Kart gösterme sırası bittiyse (ör. süre doldu, bot gösterdi) açık kalan pencereyi kapat
+  if ($('#modal').dataset.kind === 'refute' && !(st.phase === 'refute' && st.pending.refuter === G.me)) {
+    $('#modal').hidden = true; $('#modal').dataset.kind = '';
+  }
   if (st.phase === 'over') { if (!G.resultShown) { G.resultShown = true; showResult(); } return; }
   if (st.phase === 'refute' && st.pending.refuter === G.me) return askRefute();
   if (G.online) return;                      // online: botlar sunucuda oynar
@@ -495,7 +508,10 @@ function openAccuse() {
 function askRefute() {
   const st = G.state;
   const p = st.pending;
-  if ($('#modal').hidden === false && $('#modal').dataset.kind === 'refute') return;
+  if (!p.options.length) return;                // gösterilecek kartlar henüz gelmedi: bekle
+  const key = `${st.log.filter(e => e.t === 'suggest').length}|${p.options.join()}`;
+  if ($('#modal').hidden === false && $('#modal').dataset.kind === 'refute' && $('#modal').dataset.key === key) return;
+  $('#modal').dataset.key = key;
   let chosen = p.options.length === 1 ? p.options[0] : null;
   $('#modal').dataset.kind = 'refute';
   modal(`<h3>${t('game.refuteTitle')}</h3>
