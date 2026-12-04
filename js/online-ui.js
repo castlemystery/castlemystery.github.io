@@ -3,6 +3,7 @@ import * as online from './online.js';
 import { ONLINE_READY } from './config.js';
 import { SUSPECTS, SUSPECT_COLOR } from './data.js';
 import { t, name, num, currentLang } from './i18n.js';
+import { renderTable } from './table.js';
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -141,32 +142,9 @@ export async function showHub() {
 // ---------- Lobi ----------
 function bindLobby() {
   const msg = m => { $('#lobby-msg').textContent = m || ''; };
-  $('#lobby-copy').onclick = async () => {
-    try { await navigator.clipboard.writeText($('#lobby-code').textContent); ctx.toast(t('lobby.copied')); } catch {}
-  };
-  $('#lobby-chars').onclick = async e => {
-    const b = e.target.closest('[data-s]'); if (!b || b.disabled) return;
-    try { await online.chooseSuspect(lobbyId, b.dataset.s); renderLobby(); } catch (err) { msg(err.message); }
-  };
   $('#lobby-botlevel').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     botLevel = b.dataset.l; renderBotLevel();
-  };
-  $('#lobby-addbot').onclick = async () => {
-    try {
-      const players = await online.lobbyPlayers(lobbyId);
-      const free = SUSPECTS.find(s => !players.some(p => p.suspect === s));
-      if (!free) return;
-      const bots = players.filter(p => p.is_bot).map(p => ({ suspect: p.suspect, level: p.bot_level }));
-      await online.setBots(lobbyId, [...bots, { suspect: free, level: botLevel }]);
-      renderLobby();
-    } catch (err) { msg(err.message); }
-  };
-  $('#lobby-players').onclick = async e => {
-    const b = e.target.closest('[data-remove]'); if (!b) return;
-    const players = await online.lobbyPlayers(lobbyId);
-    const bots = players.filter(p => p.is_bot && p.suspect !== b.dataset.remove).map(p => ({ suspect: p.suspect, level: p.bot_level }));
-    try { await online.setBots(lobbyId, bots); renderLobby(); } catch (err) { msg(err.message); }
   };
   $('#lobby-start').onclick = async () => {
     msg();
@@ -195,6 +173,27 @@ export async function showLobby(gameId) {
   });
 }
 
+let lobbyState = null;   // { players, isHost }
+async function onLobbySeat(suspect, act) {
+  const msg = m => { $('#lobby-msg').textContent = m || ''; };
+  if (!lobbyState) return;
+  const { players, isHost } = lobbyState;
+  const occupant = players.find(p => p.suspect === suspect);
+  const bots = players.filter(p => p.is_bot).map(p => ({ suspect: p.suspect, level: p.bot_level }));
+  try {
+    if (act === 'copy') {
+      try { await navigator.clipboard.writeText(lobbyState.code); ctx.toast(t('lobby.copied')); } catch {}
+      return;
+    }
+    if (act === 'remove' && isHost) await online.setBots(lobbyId, bots.filter(b => b.suspect !== suspect));
+    else if (act === 'bot' && isHost && !occupant) await online.setBots(lobbyId, [...bots, { suspect, level: botLevel }]);
+    else if ((act === 'sit' || act === 'seat') && !occupant) await online.chooseSuspect(lobbyId, suspect);
+    else return;
+    msg();
+    renderLobby();
+  } catch (err) { msg(err.message); }
+}
+
 async function renderLobby() {
   try {
     const g = await online.getGame(lobbyId);
@@ -202,16 +201,31 @@ async function renderLobby() {
     const players = await online.lobbyPlayers(lobbyId);
     const me = await online.currentUser();
     const isHost = g.host === me.id;
-    $('#lobby-code').textContent = g.code;
-    $('#lobby-players').innerHTML = players.map(p => `
-      <li><span><span class="dot" style="--pc:${SUSPECT_COLOR[p.suspect]}"></span>${name(p.suspect)}
-        — ${p.is_bot ? `${t('lobby.bot')} (${t('setup.' + p.bot_level)})` : esc(p.nickname || '?')}${p.is_me ? ` (${t('lobby.you')})` : ''}</span>
-        ${isHost && p.is_bot ? `<button data-remove="${p.suspect}">${t('lobby.remove')}</button>` : ''}</li>`).join('');
-    const mine = players.find(p => p.is_me);
-    $('#lobby-chars').innerHTML = SUSPECTS.map(s => {
-      const taken = players.some(p => p.suspect === s);
-      return `<button class="pick${mine && mine.suspect === s ? ' on' : ''}" data-s="${s}" style="--pc:${SUSPECT_COLOR[s]}" ${taken && !(mine && mine.suspect === s) ? 'disabled' : ''}>${name(s)}</button>`;
-    }).join('');
+    lobbyState = { players, isHost, code: g.code };
+    const seats = {};
+    for (const s of SUSPECTS) {
+      const p = players.find(x => x.suspect === s);
+      if (!p) {
+        seats[s] = { state: 'empty', sub: t('lobby.empty'),
+          actions: isHost ? [{ id: 'sit', label: t('lobby.sit') }, { id: 'bot', label: t('lobby.addBot') }] : [] };
+      } else if (p.is_bot) {
+        seats[s] = { state: 'bot', sub: `${t('lobby.bot')} · ${t('setup.' + p.bot_level)}`,
+          actions: isHost ? [{ id: 'remove', label: t('lobby.remove') }] : [] };
+      } else {
+        seats[s] = { state: p.is_me ? 'me' : 'player', sub: esc(p.nickname || '?') + (g.host && p.is_me && isHost ? ` · ${t('lobby.host')}` : '') };
+      }
+    }
+    renderTable($('#lobby-table'), {
+      seats,
+      center: `<div class="invite"><span class="invite-label">${t('lobby.code')}</span>
+        <span class="invite-code">${esc(g.code)}</span>
+        <button type="button" class="invite-copy" data-copy>${t('lobby.copy')}</button></div>`,
+      onSeat: onLobbySeat,
+    });
+    // Ortadaki kopyala düğmesi bir sandalye değil: ayrı bağlanır
+    const copyBtn = document.querySelector('#lobby-table [data-copy]');
+    if (copyBtn) copyBtn.onclick = e => { e.stopPropagation(); onLobbySeat(null, 'copy'); };
+    $('#lobby-hint').textContent = t(isHost ? 'lobby.hintHost' : 'lobby.hintPlayer') + ' ' + t('lobby.share');
     $('#lobby-host').hidden = !isHost;
     $('#lobby-wait').hidden = isHost;
     $('#lobby-start').disabled = players.length < 3;

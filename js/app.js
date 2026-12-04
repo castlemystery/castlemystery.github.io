@@ -9,6 +9,7 @@ import { play, unlock, soundSettings, setSound } from './sound.js';
 import * as online from './online.js';
 import { initOnline, showHub } from './online-ui.js';
 import { mergeView } from './view.js';
+import { renderTable, envelopeHtml } from './table.js';
 import { createBoard, createDie } from './board3d.js';
 import { loadLang, savedLang, currentLang, t, name, num, raw } from './i18n.js';
 
@@ -99,17 +100,6 @@ function show(screen) {
 // ---------- Kurulum ekranı ----------
 let setup = { suspect: 's_red', opponents: 3, level: 'medium' };
 function buildSetup() {
-  const chars = $('#setup-chars');
-  chars.innerHTML = SUSPECTS.map(s => `
-    <button class="char" data-s="${s}" style="--pc:${SUSPECT_COLOR[s]}">
-      <span class="portrait"><img src="img/${s}.svg" alt="" onerror="this.remove()"></span>
-      <span class="char-name">${name(s)}</span>
-      <span class="char-role">${t('roles.' + s)}</span>
-    </button>`).join('');
-  chars.addEventListener('click', e => {
-    const b = e.target.closest('.char'); if (!b) return;
-    setup.suspect = b.dataset.s; refreshSetup();
-  });
   $('#setup-opp').innerHTML = [2, 3, 4, 5].map(n => `<button data-n="${n}">${num(n)}</button>`).join('');
   $('#setup-opp').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -127,7 +117,14 @@ function buildSetup() {
   refreshSetup();
 }
 function refreshSetup() {
-  document.querySelectorAll('#setup-chars .char').forEach(b => b.classList.toggle('on', b.dataset.s === setup.suspect));
+  // Masa: seçilen sandalye "sen", diğerleri karakterin kısa tanıtımı
+  renderTable($('#setup-table'), {
+    seats: Object.fromEntries(SUSPECTS.map(s => [s, s === setup.suspect
+      ? { state: 'me', sub: t('setup.you') }
+      : { state: 'player', sub: t('roles.' + s) }])),
+    center: envelopeHtml(t('setup.envelope')),
+    onSeat: s => { setup.suspect = s; refreshSetup(); },
+  });
   document.querySelectorAll('#setup-opp button').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === setup.opponents));
   document.querySelectorAll('#setup-level button').forEach(b => b.classList.toggle('on', b.dataset.l === setup.level));
 }

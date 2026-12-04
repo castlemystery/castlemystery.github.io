@@ -1,9 +1,9 @@
 // Şato Gizemi – service worker. Her yayında CACHE adını artır.
-const CACHE = 'cm-v4';
+const CACHE = 'cm-v5';
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css',
   'js/app.js', 'js/data.js', 'js/engine.js', 'js/bots.js', 'js/board3d.js', 'js/i18n.js',
-  'js/sound.js', 'js/view.js', 'js/config.js', 'js/online.js', 'js/online-ui.js', 'lang/tr.json', 'lang/fa.json', 'img/icon.svg',
+  'js/sound.js', 'js/view.js', 'js/config.js', 'js/online.js', 'js/online-ui.js', 'js/table.js', 'lang/tr.json', 'lang/fa.json', 'img/icon.svg',
   ...['s_red', 's_blue', 's_purple', 's_green', 's_orange', 's_white',
     'w_cup', 'w_sword', 'w_crossbow', 'w_axe', 'w_scarf', 'w_orb',
     'r_tower', 'r_library', 'r_music', 'r_gallery', 'r_alchemy', 'r_banquet', 'r_armory', 'r_throne', 'r_cellar']

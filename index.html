@@ -8,40 +8,41 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Vazirmatn:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
   <!-- Kurulum -->
-  <section id="setup" class="screen" hidden>
-    <div class="lang-switch" id="lang-switch">
-      <button data-lang="tr" lang="tr">Türkçe</button>
-      <button data-lang="fa" lang="fa">فارسی</button>
-    </div>
-    <header class="title">
-      <h1 data-t="app.name"></h1>
+  <section id="setup" class="screen hall" hidden>
+    <header class="masthead">
+      <div class="lang-switch" id="lang-switch">
+        <button data-lang="tr" lang="tr">Türkçe</button>
+        <button data-lang="fa" lang="fa">فارسی</button>
+      </div>
+      <h1 class="crest" data-t="app.name"></h1>
       <p class="tagline" data-t="app.tagline"></p>
     </header>
-    <h2 data-t="setup.yourCharacter"></h2>
-    <div id="setup-chars" class="chars"></div>
-    <h2 data-t="setup.opponents"></h2>
-    <div id="setup-opp" class="seg"></div>
-    <h2 data-t="setup.botLevel"></h2>
-    <div id="setup-level" class="seg"></div>
+    <div id="setup-table"></div>
+    <p class="table-hint" data-t="setup.pickSeat"></p>
+    <div class="options">
+      <div class="opt"><span data-t="setup.opponents"></span><div id="setup-opp" class="seg"></div></div>
+      <div class="opt"><span data-t="setup.botLevel"></span><div id="setup-level" class="seg"></div></div>
+    </div>
     <button id="setup-start" class="primary big" data-t="setup.start"></button>
-    <button id="setup-online" class="big online-btn" data-t="online.play"></button>
-    <div class="setup-more">
+    <nav class="side-links">
+      <button id="setup-online" data-t="online.play"></button>
       <button id="setup-tutorial" data-t="tutorial.start"></button>
       <button id="setup-rules" data-t="tutorial.rulesBtn"></button>
-    </div>
+    </nav>
     <div class="sound-row" id="setup-sound"></div>
-    <p class="note" data-t="setup.localNote"></p>
   </section>
 
   <!-- Online: giriş / kayıt -->
-  <section id="auth" class="screen paper-screen" hidden>
-    <header class="title"><h1 data-t="auth.title"></h1></header>
+  <section id="auth" class="screen hall" hidden>
+    <div class="letter">
+    <span class="wax" aria-hidden="true"></span>
+    <header class="letter-head"><h1 class="crest small-crest" data-t="app.name"></h1><p data-t="auth.title"></p></header>
     <form id="auth-form" class="form">
       <label><span data-t="auth.email"></span><input id="auth-email" type="email" autocomplete="email" required></label>
       <label><span data-t="auth.password"></span><input id="auth-pass" type="password" autocomplete="current-password" minlength="6" required></label>
@@ -57,12 +58,15 @@
       <div class="buttons center"><button type="submit" class="primary" data-t="auth.verify"></button></div>
     </form>
     <p id="auth-msg" class="msg"></p>
+    </div>
     <button class="back link" data-t="auth.back"></button>
   </section>
 
   <!-- Online: ana menü -->
-  <section id="hub" class="screen paper-screen" hidden>
-    <header class="title"><h1 data-t="hub.title"></h1></header>
+  <section id="hub" class="screen hall" hidden>
+    <div class="letter">
+    <span class="wax" aria-hidden="true"></span>
+    <header class="letter-head"><h1 class="crest small-crest" data-t="hub.title"></h1></header>
     <div class="card-box">
       <label class="row"><span data-t="hub.nickname"></span><input id="hub-nick" maxlength="20"><button id="hub-nick-save" data-t="hub.save"></button></label>
       <p class="small" id="hub-friendcode"></p>
@@ -90,33 +94,35 @@
       <button id="hub-logout" data-t="auth.logout"></button>
     </div>
     <p id="hub-msg" class="msg"></p>
+    </div>
     <button class="back link" data-t="auth.back"></button>
   </section>
 
   <!-- Online: lobi -->
-  <section id="lobby" class="screen paper-screen" hidden>
-    <header class="title"><h1 data-t="lobby.title"></h1></header>
-    <div class="code-box"><span id="lobby-code"></span><button id="lobby-copy" data-t="lobby.copy"></button></div>
-    <p class="small center-text" data-t="lobby.share"></p>
-    <ul id="lobby-players" class="list"></ul>
-    <h2 data-t="lobby.pick"></h2>
-    <div id="lobby-chars" class="picker"></div>
+  <section id="lobby" class="screen hall" hidden>
+    <header class="masthead"><h1 class="crest small-crest" data-t="lobby.title"></h1></header>
+    <div id="lobby-table"></div>
+    <p class="table-hint" id="lobby-hint"></p>
     <div id="lobby-host" hidden>
-      <div class="row"><div class="seg" id="lobby-botlevel"></div><button id="lobby-addbot" data-t="lobby.addBot"></button></div>
+      <div class="options">
+        <div class="opt"><span data-t="lobby.botLevel"></span><div class="seg" id="lobby-botlevel"></div></div>
+      </div>
       <button id="lobby-start" class="primary big" data-t="lobby.start"></button>
     </div>
-    <p id="lobby-wait" class="small center-text" data-t="lobby.waitHost"></p>
+    <p id="lobby-wait" class="table-hint" data-t="lobby.waitHost"></p>
     <p id="lobby-msg" class="msg"></p>
     <button id="lobby-leave" class="link" data-t="lobby.leave"></button>
   </section>
 
   <!-- Kurallar -->
-  <section id="rules" class="screen" hidden>
-    <header class="title">
+  <section id="rules" class="screen hall" hidden>
+    <div class="letter">
+    <header class="letter-head">
       <h1 data-t="rules.title"></h1>
     </header>
     <div id="rules-list"></div>
     <button id="rules-back" class="primary big" data-t="rules.back"></button>
+    </div>
   </section>
 
   <!-- Oyun -->

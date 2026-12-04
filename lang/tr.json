@@ -54,7 +54,9 @@
     "medium": "Orta",
     "hard": "Zor",
     "start": "Oyunu başlat",
-    "localNote": "Bu sürümde botlara karşı oynanır. Online odalar yakında."
+    "pickSeat": "Masada oturmak istediğin sandalyeye dokun.",
+    "you": "Sen",
+    "envelope": "Cinayet zarfı"
   },
   "game": {
     "yourTurn": "Sıra sende",
@@ -247,7 +249,7 @@
     "share": "Bu kodu arkadaşlarına gönder; uygulamada 'Koda katıl' ile girerler.",
     "copy": "Kopyala",
     "copied": "Kopyalandı",
-    "addBot": "Bot ekle",
+    "addBot": "+ Bot",
     "start": "Oyunu başlat",
     "need": "Başlamak için 3–6 oyuncu gerekir.",
     "waitHost": "Oda sahibinin oyunu başlatması bekleniyor…",
@@ -256,6 +258,12 @@
     "bot": "Bot",
     "host": "oda sahibi",
     "pick": "Karakterini seç",
-    "remove": "Çıkar"
+    "remove": "Çıkar",
+    "code": "Oyun kodu",
+    "botLevel": "Eklenecek botun seviyesi",
+    "empty": "Boş sandalye",
+    "sit": "Otur",
+    "hintHost": "Boş bir sandalyeye oturabilir ya da oraya bot yerleştirebilirsin.",
+    "hintPlayer": "Boş bir sandalyeye dokunarak yer değiştirebilirsin."
   }
 }

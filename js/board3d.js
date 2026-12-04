@@ -38,6 +38,7 @@ export function createBoard(container, { onCell, onRoom }) {
     el.style.gridRow = `${r0 + 1} / ${r1 + 2}`;
     el.style.gridColumn = `${c0 + 1} / ${c1 + 2}`;
     el.dataset.room = id;
+    el.style.setProperty('--room-img', `url(img/${id}.svg)`);
     el.innerHTML = `<span class="room-name">${name(id)}</span><span class="room-weapons"></span>` +
       (SECRET_PASSAGES[id] ? `<span class="passage" title="${name(SECRET_PASSAGES[id])}">⤡</span>` : '');
     board.appendChild(el);
