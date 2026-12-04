@@ -7,7 +7,7 @@ import {
 import { botStep } from './bots.js';
 import { play, unlock, soundSettings, setSound } from './sound.js';
 import * as online from './online.js';
-import { initOnline, showHub } from './online-ui.js';
+import { initOnline, showHub, handleInviteLink } from './online-ui.js';
 import { mergeView } from './view.js';
 import { renderTable, envelopeHtml } from './table.js';
 import { createBoard, createDie } from './board3d.js';
@@ -32,6 +32,7 @@ async function init() {
   document.addEventListener('pointerdown', unlock, { once: true });
   buildSetup();
   initOnline({ show, toast, enterGame: enterOnlineGame });
+  handleInviteLink();
   const saved = load();
   if (saved && saved.state.phase !== 'over') {
     G = saved;

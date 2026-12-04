@@ -383,3 +383,6 @@ input {
 /* ortadaki açık kartlar */
 .hand.faceup .card { transform: none !important; opacity: .95; box-shadow: 0 0 0 2px var(--brass-dk), 0 6px 12px rgba(0,0,0,.45); }
 #notebook-table th.tcol { font-size: .75rem; text-align: center; color: var(--ink-soft); }
+/* misafir katılımı */
+.or-line { text-align: center; margin-top: 1.6rem !important; padding-top: 1rem; border-top: 1px solid #c9b38a; }
+.invite-code { font-family: var(--text); font-variant-numeric: lining-nums; }

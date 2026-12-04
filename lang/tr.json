@@ -266,6 +266,18 @@
     "empty": "Boş sandalye",
     "sit": "Otur",
     "hintHost": "Boş bir sandalyeye oturabilir ya da oraya bot yerleştirebilirsin.",
-    "hintPlayer": "Boş bir sandalyeye dokunarak yer değiştirebilirsin."
+    "hintPlayer": "Boş bir sandalyeye dokunarak yer değiştirebilirsin.",
+    "copyLink": "Davet bağlantısını kopyala",
+    "copiedLink": "Davet bağlantısı kopyalandı"
+  },
+  "guest": {
+    "title": "Oda koduyla katıl",
+    "text": "Üye olmana gerek yok: arkadaşının verdiği kodu ve bir takma ad yaz.",
+    "code": "Oda kodu",
+    "join": "Odaya katıl",
+    "memberTitle": "Oda kuracak mısın?",
+    "memberText": "Oda kurmak için üye girişi gerekir.",
+    "hubNote": "Misafir olarak oynuyorsun. Oda kurmak için çıkış yapıp üye girişi yap.",
+    "needCode": "Oda kodunu ve takma adını yaz."
   }
 }

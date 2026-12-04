@@ -30,6 +30,19 @@ export async function signIn(email, password) {
   const c = await client();
   return check(await c.auth.signInWithPassword({ email, password }));
 }
+/** Üye olmadan katılım: anonim (misafir) oturum + takma ad + oda kodu */
+export async function joinAsGuest(code, nick, lang) {
+  const c = await client();
+  let user = await currentUser();
+  if (!user) {
+    const r = await c.auth.signInAnonymously({ options: { data: { lang } } });
+    if (r.error) throw new Error(r.error.message);
+    user = r.data.user;
+  }
+  await setNickname(nick);
+  return joinGame(code, null);
+}
+export const isGuest = user => !!(user && user.is_anonymous);
 export async function signOut() { const c = await client(); await c.auth.signOut(); }
 export async function resetPassword(email) {
   const c = await client();

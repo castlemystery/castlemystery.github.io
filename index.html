@@ -42,7 +42,15 @@
   <section id="auth" class="screen hall" hidden>
     <div class="letter">
     <span class="wax" aria-hidden="true"></span>
-    <header class="letter-head"><h1 class="crest small-crest" data-t="app.name"></h1><p data-t="auth.title"></p></header>
+    <header class="letter-head"><h1 class="crest small-crest" data-t="app.name"></h1><p data-t="guest.title"></p></header>
+    <form id="guest-form" class="form">
+      <p class="small" data-t="guest.text"></p>
+      <label><span data-t="guest.code"></span><input id="guest-code" maxlength="8" autocapitalize="characters" autocomplete="off" required></label>
+      <label><span data-t="hub.nickname"></span><input id="guest-nick" maxlength="20" autocomplete="nickname" required></label>
+      <div class="buttons center"><button type="submit" class="primary" data-t="guest.join"></button></div>
+    </form>
+    <h2 class="or-line" data-t="guest.memberTitle"></h2>
+    <p class="small center-text" data-t="guest.memberText"></p>
     <form id="auth-form" class="form">
       <label><span data-t="auth.email"></span><input id="auth-email" type="email" autocomplete="email" required></label>
       <label><span data-t="auth.password"></span><input id="auth-pass" type="password" autocomplete="current-password" minlength="6" required></label>
@@ -73,12 +81,15 @@
     </div>
     <h2 data-t="hub.myGames"></h2>
     <ul id="hub-games" class="list"></ul>
+    <div id="hub-create-box">
     <h2 data-t="hub.create"></h2>
     <div class="card-box">
       <div class="seg" id="hub-mode"></div>
       <div class="seg" id="hub-time"></div>
       <button id="hub-create" class="primary" data-t="hub.create"></button>
     </div>
+    </div>
+    <p id="hub-guest-note" class="small center-text" data-t="guest.hubNote" hidden></p>
     <h2 data-t="hub.join"></h2>
     <div class="card-box row">
       <input id="hub-code" maxlength="6" autocapitalize="characters">

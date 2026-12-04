@@ -34,9 +34,35 @@ export async function openOnline() {
   ctx.show('auth');
 }
 
+/** Davet bağlantısı (?kod=XXXXX): girişliyse doğrudan katılır, değilse misafir formunu doldurur */
+export async function handleInviteLink() {
+  const code = new URLSearchParams(location.search).get('kod');
+  if (!code || !ONLINE_READY()) return;
+  history.replaceState(null, '', location.pathname);
+  try {
+    const user = await online.currentUser();
+    if (user) {
+      const g = await online.joinGame(code, null);
+      return g.status === 'lobby' ? showLobby(g.id) : ctx.enterGame(g.id);
+    }
+  } catch (err) { ctx.toast(err.message); }
+  $('#guest-code').value = code.toUpperCase();
+  ctx.show('auth');
+  $('#guest-nick').focus();
+}
+
 // ---------- Giriş / kayıt ----------
 function bindAuth() {
   const msg = m => { $('#auth-msg').textContent = m || ''; };
+  $('#guest-form').onsubmit = async e => {
+    e.preventDefault(); msg();
+    const code = $('#guest-code').value.trim(), nick = $('#guest-nick').value.trim();
+    if (!code || nick.length < 3) return msg(t('guest.needCode'));
+    try {
+      const g = await online.joinAsGuest(code, nick, currentLang());
+      g.status === 'lobby' ? showLobby(g.id) : ctx.enterGame(g.id);
+    } catch (err) { msg(err.message); }
+  };
   $('#auth-form').onsubmit = async e => {
     e.preventDefault(); msg();
     try { await online.signIn($('#auth-email').value.trim(), $('#auth-pass').value); showHub(); }
@@ -126,6 +152,9 @@ export async function showHub() {
   renderCreate();
   try {
     const prof = await online.myProfile();
+    const guest = online.isGuest(await online.currentUser());
+    $('#hub-create-box').hidden = guest;
+    $('#hub-guest-note').hidden = !guest;
     $('#hub-nick').value = prof.nickname || '';
     $('#hub-friendcode').textContent = t('hub.friendCode', { code: prof.friend_code });
     if (prof.lang !== currentLang()) online.setLang(currentLang());
@@ -182,7 +211,8 @@ async function onLobbySeat(suspect, act) {
   const bots = players.filter(p => p.is_bot).map(p => ({ suspect: p.suspect, level: p.bot_level }));
   try {
     if (act === 'copy') {
-      try { await navigator.clipboard.writeText(lobbyState.code); ctx.toast(t('lobby.copied')); } catch {}
+      const link = `${location.origin}${location.pathname}?kod=${lobbyState.code}`;
+      try { await navigator.clipboard.writeText(link); ctx.toast(t('lobby.copiedLink')); } catch { ctx.toast(link); }
       return;
     }
     if (act === 'remove' && isHost) await online.setBots(lobbyId, bots.filter(b => b.suspect !== suspect));
@@ -219,7 +249,7 @@ async function renderLobby() {
       seats,
       center: `<div class="invite"><span class="invite-label">${t('lobby.code')}</span>
         <span class="invite-code">${esc(g.code)}</span>
-        <button type="button" class="invite-copy" data-copy>${t('lobby.copy')}</button></div>`,
+        <button type="button" class="invite-copy" data-copy>${t('lobby.copyLink')}</button></div>`,
       onSeat: onLobbySeat,
     });
     // Ortadaki kopyala düğmesi bir sandalye değil: ayrı bağlanır
