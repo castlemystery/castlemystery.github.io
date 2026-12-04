@@ -1,5 +1,5 @@
 // Şato Gizemi – service worker. Her yayında CACHE adını artır.
-const CACHE = 'cm-v6';
+const CACHE = 'cm-v7';
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css',
   'js/app.js', 'js/data.js', 'js/engine.js', 'js/bots.js', 'js/board3d.js', 'js/i18n.js',

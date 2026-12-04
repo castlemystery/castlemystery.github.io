@@ -23,6 +23,14 @@ export function buildKnowledge(state, me, level = 'hard') {
   for (const c of state.players[me].cards) setTrue(me, c);
   for (const c of ALL_CARDS) if (!state.players[me].cards.includes(c)) has[me][c] = false;
 
+  // Ortadaki açık kartlar: "masa" adlı sahte bir oyuncunun kartları gibi işlenir
+  const faceUp = state.faceUp || [];
+  if (faceUp.length) {
+    has.push(Object.fromEntries(ALL_CARDS.map(c => [c, faceUp.includes(c)])));
+    counts.push(faceUp.length);
+  }
+  const holders = has.length;
+
   let trio = null;
   for (const e of visibleLog(state, me)) {
     if (e.t === 'suggest') trio = [e.s, e.w, e.r];
@@ -40,11 +48,11 @@ export function buildKnowledge(state, me, level = 'hard') {
     // Bir kartın sahibi biliniyorsa diğerleri sahip değildir
     for (const c of ALL_CARDS) {
       const owner = has.findIndex(h => h[c] === true);
-      if (owner >= 0) for (let p = 0; p < n; p++) if (p !== owner && has[p][c] === undefined) { has[p][c] = false; changed = true; }
+      if (owner >= 0) for (let p = 0; p < holders; p++) if (p !== owner && has[p][c] === undefined) { has[p][c] = false; changed = true; }
     }
     if (level === 'easy') break;
     // Kart sayıları
-    for (let p = 0; p < n; p++) {
+    for (let p = 0; p < holders; p++) {
       const t = ALL_CARDS.filter(c => has[p][c] === true).length;
       const u = ALL_CARDS.filter(c => has[p][c] === undefined);
       if (!u.length) continue;
@@ -64,7 +72,7 @@ export function buildKnowledge(state, me, level = 'hard') {
       const owned = cat.filter(c => has.some(h => h[c] === true));
       if (owned.length === cat.length - 1) {
         const env = cat.find(c => !owned.includes(c));
-        for (let p = 0; p < n; p++) if (has[p][env] === undefined) { has[p][env] = false; changed = true; }
+        for (let p = 0; p < holders; p++) if (has[p][env] === undefined) { has[p][env] = false; changed = true; }
       }
     }
   }

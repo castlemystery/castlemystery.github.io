@@ -41,6 +41,7 @@ export function createGame({ players, seed = Date.now() }) {
     weapons: {},
     movedBySuggestion: {},   // şüpheli → true (tahminle odaya taşındı, henüz hareket etmedi)
     envelope: null,
+    faceUp: [],              // ortaya açık konan kartlar (herkes görür)
     turn: 0,
     turnNo: 0,               // toplam tur sayacı
     playerTurns: players.map(() => 0),
@@ -63,7 +64,10 @@ export function createGame({ players, seed = Date.now() }) {
 
   const rest = shuffle(state, [...SUSPECTS, ...WEAPONS, ...ROOMS]
     .filter(c => c !== env.suspect && c !== env.weapon && c !== env.room));
-  rest.forEach((card, i) => state.players[i % state.players.length].cards.push(card));
+  // Herkese eşit sayıda kart; bölünmeyen kartlar herkesin görebileceği şekilde ortaya açılır
+  const per = Math.floor(rest.length / state.players.length);
+  rest.slice(0, per * state.players.length).forEach((card, i) => state.players[i % state.players.length].cards.push(card));
+  state.faceUp = rest.slice(per * state.players.length);
 
   // Silahlar rastgele odalara (görsel; her odada en fazla bir)
   shuffle(state, ROOMS).slice(0, WEAPONS.length).forEach((room, i) => { state.weapons[WEAPONS[i]] = room; });

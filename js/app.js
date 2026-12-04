@@ -360,6 +360,9 @@ function render() {
 
   // Kartlarım
   $('#hand').innerHTML = me.cards.map(c => cardHtml(c)).join('');
+  const faceUp = st.faceUp || [];
+  $('#faceup-box').hidden = !faceUp.length;
+  $('#faceup').innerHTML = faceUp.map(c => cardHtml(c)).join('');
 
   renderLog();
   renderNotebook();
@@ -410,6 +413,7 @@ function autoMarks() {
   const st = G.state;
   const auto = {}; // `${card}|${p}` → '✓' | '✗'
   for (const c of st.players[G.me].cards) auto[`${c}|${G.me}`] = '✓';
+  for (const c of st.faceUp || []) auto[`${c}|t`] = '✓';
   for (const e of visibleLog(st, G.me)) {
     if (e.t === 'show' && e.card && e.to === G.me) auto[`${e.card}|${e.p}`] = '✓';
   }
@@ -419,7 +423,10 @@ function renderNotebook() {
   const st = G.state;
   const auto = autoMarks();
   const cols = st.players.map(p => p.idx);
-  const head = `<tr><th></th>${cols.map(i => `<th><span class="dot" style="--pc:${SUSPECT_COLOR[st.players[i].suspect]}" title="${name(st.players[i].suspect)}"></span></th>`).join('')}</tr>`;
+  if ((st.faceUp || []).length) cols.push('t');   // ortadaki açık kartlar sütunu
+  const head = `<tr><th></th>${cols.map(i => i === 't'
+    ? `<th class="tcol" title="${t('game.faceUp')}">${t('notebook.table')}</th>`
+    : `<th><span class="dot" style="--pc:${SUSPECT_COLOR[st.players[i].suspect]}" title="${name(st.players[i].suspect)}"></span></th>`).join('')}</tr>`;
   const section = (title, cards) => `<tr class="sec"><th colspan="${cols.length + 1}">${title}</th></tr>` +
     cards.map(c => {
       const owned = cols.some(i => auto[`${c}|${i}`] === '✓');

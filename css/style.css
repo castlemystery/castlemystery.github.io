@@ -380,3 +380,6 @@ input {
 .pick.on { background: var(--brass); border-color: var(--brass-dk); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* ortadaki açık kartlar */
+.hand.faceup .card { transform: none !important; opacity: .95; box-shadow: 0 0 0 2px var(--brass-dk), 0 6px 12px rgba(0,0,0,.45); }
+#notebook-table th.tcol { font-size: .75rem; text-align: center; color: var(--ink-soft); }

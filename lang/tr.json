@@ -91,7 +91,8 @@
     "botPlaying": "Senin yerine bot oynuyor.",
     "resume": "Kontrolü geri al",
     "timeLeft": "{n} sn",
-    "hub": "Online menü"
+    "hub": "Online menü",
+    "faceUp": "Ortadaki kartlar (herkes görür)"
   },
   "log": {
     "turn": "{name} sırası",
@@ -113,7 +114,8 @@
     "title": "Dedektif defteri",
     "hint": "Hücreye dokunarak işaret değiştir: boş → ✗ → ✓ → ? ",
     "mine": "Benim",
-    "shown": "Gösterildi"
+    "shown": "Gösterildi",
+    "table": "Orta"
   },
   "result": {
     "title": "Zarf açılıyor",
@@ -147,7 +149,7 @@
       },
       {
         "h": "Kurulum",
-        "p": "Zarfa rastgele birer şüpheli, silah ve oda kartı konur. Kalan kartlar oyunculara dağıtılır. Elindeki kartlar zarfta olamaz; bunlar senin ilk ipuçların."
+        "p": "Zarfa rastgele birer şüpheli, silah ve oda kartı konur. Kalan kartlar oyunculara eşit sayıda dağıtılır; bölünmeyen kartlar herkesin görebileceği şekilde ortaya açılır. Elindeki ve ortadaki kartlar zarfta olamaz; bunlar senin ilk ipuçların."
       },
       {
         "h": "Hareket",
