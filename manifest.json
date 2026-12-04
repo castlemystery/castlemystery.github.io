@@ -1,0 +1,14 @@
+{
+  "name": "Şato Gizemi",
+  "short_name": "Şato Gizemi",
+  "description": "Kuzgunkaya Şatosu'nda geçen dedektif oyunu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b1d12",
+  "theme_color": "#2b1d12",
+  "icons": [
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

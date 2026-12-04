@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+    <stop offset="0" stop-color="#f8eed6"/><stop offset=".65" stop-color="#e7d3a9"/><stop offset="1" stop-color="#c7a874"/>
+  </radialGradient>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+    <line x1="0" y1="0" x2="0" y2="5" stroke="#2f2114" stroke-width="1.1" opacity=".38"/>
+  </pattern>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="3.5" cy="3.5" r=".9" fill="#2f2114" opacity=".18"/>
+  </pattern>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#6b5640" stop-opacity=".45"/><stop offset="1" stop-color="#6b5640" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="300" height="240" fill="url(#bg)"/>
+<rect width="300" height="240" fill="url(#dots)"/>
+<circle cx="150" cy="118" r="110" fill="url(#halo)"/><ellipse cx="150" cy="204" rx="110" ry="16" fill="#2f2114" opacity=".18"/><path d="M60 92 Q150 30 240 92" fill="none" stroke="#5a3a1e" stroke-width="12" stroke-linecap="round"/>
+<path d="M60 92 Q150 30 240 92" fill="none" stroke="#2f2114" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 96 L150 128 L238 96" fill="none" stroke="#2f2114" stroke-width="2"/>
+<path d="M138 50 L162 50 L166 210 L134 210Z" fill="#8a5a2b" stroke="#2f2114" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 54 L162 54 L166 206 L154 206Z" fill="url(#h)"/>
+<path d="M150 20 L150 130" stroke="#2f2114" stroke-width="4"/><path d="M142 30 L150 12 L158 30Z" fill="#dfe6ea" stroke="#2f2114" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M146 128 l-8 10 M154 128 l8 10" stroke="#2f2114" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M148 160 Q132 172 140 186" fill="none" stroke="#2f2114" stroke-width="4"/>
+<rect x="130" y="40" width="40" height="14" rx="3" fill="#6a6a6a" stroke="#2f2114" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="5" y="5" width="290" height="230" rx="10" fill="none" stroke="#2f2114" stroke-width="3"/><rect x="11" y="11" width="278" height="218" rx="6" fill="none" stroke="#2f2114" stroke-width="1" opacity=".6"/>
+</svg>

@@ -1,0 +1,261 @@
+{
+  "app": {
+    "name": "Şato Gizemi",
+    "tagline": "Kuzgunkaya Şatosu'nda bir cinayet işlendi. Katil aranızda."
+  },
+  "names": {
+    "castle": "Kuzgunkaya Şatosu",
+    "victim": "Kont Haldun",
+    "courtyard": "Avlu",
+    "s_red": "Ressam Nilüfer",
+    "s_blue": "Kaptan Cevdet",
+    "s_purple": "Falcı Saadet Hanım",
+    "s_green": "Doktor Rıza",
+    "s_orange": "Kâhya Hüsnü",
+    "s_white": "Noter Ferit Bey",
+    "w_cup": "Zehirli Kadeh",
+    "w_sword": "Gümüş Kılıç",
+    "w_crossbow": "Arbalet",
+    "w_axe": "Savaş Baltası",
+    "w_scarf": "İpek Eşarp",
+    "w_orb": "Kristal Küre",
+    "r_tower": "Gözlem Kulesi",
+    "r_library": "Kütüphane",
+    "r_music": "Müzik Salonu",
+    "r_gallery": "Resim Galerisi",
+    "r_alchemy": "Simyahane",
+    "r_banquet": "Ziyafet Salonu",
+    "r_armory": "Silah Odası",
+    "r_throne": "Taht Salonu",
+    "r_cellar": "Mahzen"
+  },
+  "roles": {
+    "s_red": "Kontun ressam yeğeni",
+    "s_blue": "Kontun eski ticaret ortağı",
+    "s_purple": "Kontun falcısı",
+    "s_green": "Kontun özel hekimi",
+    "s_orange": "40 yıllık kâhya",
+    "s_white": "Vasiyeti okuyacak noter"
+  },
+  "cat": {
+    "suspect": "Şüpheli",
+    "weapon": "Silah",
+    "room": "Oda",
+    "suspects": "Şüpheliler",
+    "weapons": "Silahlar",
+    "rooms": "Odalar"
+  },
+  "setup": {
+    "title": "Yeni oyun",
+    "yourCharacter": "Karakterin",
+    "opponents": "Rakip sayısı",
+    "botLevel": "Bot seviyesi",
+    "easy": "Kolay",
+    "medium": "Orta",
+    "hard": "Zor",
+    "start": "Oyunu başlat",
+    "localNote": "Bu sürümde botlara karşı oynanır. Online odalar yakında."
+  },
+  "game": {
+    "yourTurn": "Sıra sende",
+    "turnOf": "Sıra: {name}",
+    "roll": "Zar at",
+    "rolled": "{n} geldi. Gitmek istediğin yeri seç.",
+    "passage": "Gizli geçidi kullan",
+    "suggest": "Tahmin et",
+    "accuse": "Suçla",
+    "endTurn": "Sırayı bitir",
+    "notebook": "Defter",
+    "log": "Olaylar",
+    "myCards": "Kartlarım",
+    "view3d": "3D",
+    "viewFlat": "Düz",
+    "blocked": "Gidecek yer yok, yerinde kaldın.",
+    "inRoom": "Bulunduğun oda: {room}",
+    "suggestTitle": "Tahmin: {room}",
+    "accuseTitle": "Suçlama",
+    "accuseWarn": "Yanlış suçlarsan oyundan elenirsin ama kart göstermeye devam edersin.",
+    "confirm": "Onayla",
+    "cancel": "Vazgeç",
+    "refuteTitle": "Kart göster",
+    "refuteText": "{name} tahmin etti: {s} · {w} · {r}. Hangi kartı göstereceksin?",
+    "shownToYou": "{name} sana bu kartı gösterdi:",
+    "nobodyShowed": "Kimse kart gösteremedi!",
+    "ok": "Tamam",
+    "eliminated": "Elendin. Kart göstermeye devam edeceksin.",
+    "waiting": "{name} düşünüyor…",
+    "leaveConfirm": "Bu oyun silinip menüye dönülsün mü?",
+    "menu": "Menü",
+    "botPlaying": "Senin yerine bot oynuyor.",
+    "resume": "Kontrolü geri al",
+    "timeLeft": "{n} sn",
+    "hub": "Online menü"
+  },
+  "log": {
+    "turn": "{name} sırası",
+    "roll": "{name} zar attı: {n}",
+    "move": "{name} şuraya gitti: {where}",
+    "toCorridor": "koridor",
+    "passage": "{name} gizli geçitle şuraya geçti: {room}",
+    "blocked": "{name} hareket edemedi",
+    "suggest": "{name} tahmin etti: {s} · {w} · {r}",
+    "pass": "{name} kart gösteremedi",
+    "show": "{name}, {to} için bir kart gösterdi",
+    "showCard": "{name}, {to} için şu kartı gösterdi: {card}",
+    "noshow": "Kimse kart gösteremedi",
+    "accuseOk": "{name} doğru suçladı: {s} · {w} · {r}",
+    "accuseBad": "{name} yanlış suçladı ve elendi: {s} · {w} · {r}",
+    "you": "sen"
+  },
+  "notebook": {
+    "title": "Dedektif defteri",
+    "hint": "Hücreye dokunarak işaret değiştir: boş → ✗ → ✓ → ? ",
+    "mine": "Benim",
+    "shown": "Gösterildi"
+  },
+  "result": {
+    "title": "Zarf açılıyor",
+    "winner": "{name} davayı çözdü!",
+    "youWin": "Davayı sen çözdün!",
+    "noWinner": "Kimse davayı çözemedi.",
+    "truth": "Katil: {s} · Silah: {w} · Oda: {r}",
+    "newGame": "Yeni oyun",
+    "turns": "{n} turda çözüldü"
+  },
+  "menu": {
+    "play": "Oyna",
+    "rules": "Kurallar",
+    "settings": "Ayarlar"
+  },
+  "initials": {
+    "s_red": "N",
+    "s_blue": "C",
+    "s_purple": "S",
+    "s_green": "R",
+    "s_orange": "H",
+    "s_white": "F"
+  },
+  "rules": {
+    "title": "Nasıl oynanır?",
+    "back": "Geri",
+    "sections": [
+      {
+        "h": "Amaç",
+        "p": "Kont Haldun, Kuzgunkaya Şatosu'nda öldürüldü. Zarfta üç kart saklı: katil, silah ve oda. Bu üçünü ilk doğru bulan oyunu kazanır."
+      },
+      {
+        "h": "Kurulum",
+        "p": "Zarfa rastgele birer şüpheli, silah ve oda kartı konur. Kalan kartlar oyunculara dağıtılır. Elindeki kartlar zarfta olamaz; bunlar senin ilk ipuçların."
+      },
+      {
+        "h": "Hareket",
+        "p": "Sıran gelince zar at. Gidebileceğin kareler ve odalar sarı yanar; birine dokun. Bir odaya girmek için zarın tam tutması gerekmez, kapıya ulaşmak yeter. Başka bir piyonun üzerinden geçemezsin."
+      },
+      {
+        "h": "Gizli geçitler",
+        "p": "Köşe odalar çapraz olarak birbirine bağlıdır: Gözlem Kulesi ile Mahzen, Müzik Salonu ile Silah Odası. Köşe odadaysan zar atmak yerine geçidi kullanabilirsin."
+      },
+      {
+        "h": "Tahmin",
+        "p": "Bir odaya girdiğinde o oda için tahmin yapabilirsin: bir şüpheli ve bir silah seç. Tahmin ettiğin şüpheli o odaya taşınır."
+      },
+      {
+        "h": "Kart gösterme",
+        "p": "Solundaki oyuncudan başlayarak sırayla bakılır. Tahmindeki kartlardan birine sahip ilk oyuncu, bir kartı yalnızca sana gizlice gösterir. Diğerleri sadece birinin kart gösterdiğini görür."
+      },
+      {
+        "h": "Defter",
+        "p": "Kendi kartların ve sana gösterilen kartlar deftere otomatik işlenir. Kimin kart gösteremediğini de not et: o kişi o üç karttan hiçbirine sahip değildir."
+      },
+      {
+        "h": "Suçlama",
+        "p": "Emin olduğunda sıranda suçla. Doğruysa zarf açılır ve kazanırsın. Yanlışsa elenirsin ama kart göstermeye devam edersin."
+      }
+    ]
+  },
+  "tutorial": {
+    "start": "Öğreticiyle oyna",
+    "rulesBtn": "Kurallar",
+    "skip": "İpuçlarını kapat",
+    "tips": {
+      "start": "Sıra sende! Önce zar at.",
+      "move": "Sarı kareler ve odalar gidebileceğin yerler. Bir odaya girmeye çalış: tahmini yalnızca odalarda yapabilirsin.",
+      "corridor": "Henüz bir odaya ulaşamadın. Sırayı bitir; bir sonraki turda devam edersin.",
+      "room": "Bir odadasın! Şimdi 'Tahmin et' düğmesine bas ve bir şüpheliyle bir silah seç.",
+      "shown": "Gösterilen kart zarfta olamaz. Defterine otomatik işlendi.",
+      "refute": "Biri tahmin yaptı ve sende o kartlardan biri var. Hangisini göstereceğini sen seçersin.",
+      "notebook": "Defteri açıp ipuçlarını takip et. Kart gösteremeyen oyuncuların sütununa ✗ koymak işini kolaylaştırır.",
+      "accuse": "Zarftaki üç karttan eminsen 'Suçla' düğmesine bas. Yanlış suçlama oyundan eler, dikkatli ol!"
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "sfx": "Ses efektleri",
+    "music": "Müzik",
+    "language": "Dil"
+  },
+  "online": {
+    "play": "Online oyna",
+    "notReady": "Online mod henüz kurulmadı (Supabase bilgileri girilmedi)."
+  },
+  "auth": {
+    "title": "Giriş",
+    "email": "E-posta",
+    "password": "Şifre",
+    "login": "Giriş yap",
+    "register": "Kayıt ol",
+    "code": "E-postana gelen doğrulama kodu",
+    "verify": "Doğrula",
+    "codeSent": "Doğrulama kodu e-postana gönderildi. Kodu aşağıya yaz.",
+    "forgot": "Şifremi unuttum",
+    "resetSent": "Şifre sıfırlama bağlantısı e-postana gönderildi.",
+    "logout": "Çıkış yap",
+    "back": "Geri",
+    "needEmail": "Önce e-posta adresini yaz."
+  },
+  "hub": {
+    "title": "Online",
+    "nickname": "Takma adın",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "create": "Oyun kur",
+    "live": "Canlı",
+    "async": "Yazışmalı",
+    "join": "Koda katıl",
+    "myGames": "Oyunlarım",
+    "noGames": "Henüz oyunun yok.",
+    "yourTurn": "Sıra sende",
+    "lobby": "Lobide",
+    "playing": "Sürüyor",
+    "players": "{n} oyuncu",
+    "friends": "Arkadaşlar ve sıralama",
+    "friendCode": "Arkadaş kodun: {code}",
+    "addFriend": "Arkadaş ekle",
+    "friendAdded": "İstek gönderildi.",
+    "points": "Puan",
+    "wins": "Galibiyet",
+    "played": "Oyun",
+    "notify": "Bildirimleri aç",
+    "notifyOn": "Bildirimler açıldı.",
+    "notifyFail": "Bildirimler açılamadı. iPhone'da önce uygulamayı ana ekrana ekle.",
+    "sec": "{n} sn",
+    "hours": "{n} saat",
+    "needNick": "Önce bir takma ad belirle."
+  },
+  "lobby": {
+    "title": "Lobi",
+    "share": "Bu kodu arkadaşlarına gönder; uygulamada 'Koda katıl' ile girerler.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "addBot": "Bot ekle",
+    "start": "Oyunu başlat",
+    "need": "Başlamak için 3–6 oyuncu gerekir.",
+    "waitHost": "Oda sahibinin oyunu başlatması bekleniyor…",
+    "leave": "Lobiden ayrıl",
+    "you": "sen",
+    "bot": "Bot",
+    "host": "oda sahibi",
+    "pick": "Karakterini seç",
+    "remove": "Çıkar"
+  }
+}

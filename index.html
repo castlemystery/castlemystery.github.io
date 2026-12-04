@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1d12">
+  <title>Şato Gizemi</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Kurulum -->
+  <section id="setup" class="screen" hidden>
+    <div class="lang-switch" id="lang-switch">
+      <button data-lang="tr" lang="tr">Türkçe</button>
+      <button data-lang="fa" lang="fa">فارسی</button>
+    </div>
+    <header class="title">
+      <h1 data-t="app.name"></h1>
+      <p class="tagline" data-t="app.tagline"></p>
+    </header>
+    <h2 data-t="setup.yourCharacter"></h2>
+    <div id="setup-chars" class="chars"></div>
+    <h2 data-t="setup.opponents"></h2>
+    <div id="setup-opp" class="seg"></div>
+    <h2 data-t="setup.botLevel"></h2>
+    <div id="setup-level" class="seg"></div>
+    <button id="setup-start" class="primary big" data-t="setup.start"></button>
+    <button id="setup-online" class="big online-btn" data-t="online.play"></button>
+    <div class="setup-more">
+      <button id="setup-tutorial" data-t="tutorial.start"></button>
+      <button id="setup-rules" data-t="tutorial.rulesBtn"></button>
+    </div>
+    <div class="sound-row" id="setup-sound"></div>
+    <p class="note" data-t="setup.localNote"></p>
+  </section>
+
+  <!-- Online: giriş / kayıt -->
+  <section id="auth" class="screen paper-screen" hidden>
+    <header class="title"><h1 data-t="auth.title"></h1></header>
+    <form id="auth-form" class="form">
+      <label><span data-t="auth.email"></span><input id="auth-email" type="email" autocomplete="email" required></label>
+      <label><span data-t="auth.password"></span><input id="auth-pass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <div class="buttons center">
+        <button type="submit" class="primary" data-t="auth.login"></button>
+        <button type="button" id="auth-register" data-t="auth.register"></button>
+      </div>
+      <button type="button" id="auth-forgot" class="link" data-t="auth.forgot"></button>
+    </form>
+    <form id="verify-form" class="form" hidden>
+      <p data-t="auth.codeSent"></p>
+      <label><span data-t="auth.code"></span><input id="verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
+      <div class="buttons center"><button type="submit" class="primary" data-t="auth.verify"></button></div>
+    </form>
+    <p id="auth-msg" class="msg"></p>
+    <button class="back link" data-t="auth.back"></button>
+  </section>
+
+  <!-- Online: ana menü -->
+  <section id="hub" class="screen paper-screen" hidden>
+    <header class="title"><h1 data-t="hub.title"></h1></header>
+    <div class="card-box">
+      <label class="row"><span data-t="hub.nickname"></span><input id="hub-nick" maxlength="20"><button id="hub-nick-save" data-t="hub.save"></button></label>
+      <p class="small" id="hub-friendcode"></p>
+    </div>
+    <h2 data-t="hub.myGames"></h2>
+    <ul id="hub-games" class="list"></ul>
+    <h2 data-t="hub.create"></h2>
+    <div class="card-box">
+      <div class="seg" id="hub-mode"></div>
+      <div class="seg" id="hub-time"></div>
+      <button id="hub-create" class="primary" data-t="hub.create"></button>
+    </div>
+    <h2 data-t="hub.join"></h2>
+    <div class="card-box row">
+      <input id="hub-code" maxlength="6" autocapitalize="characters">
+      <button id="hub-join" class="primary" data-t="hub.join"></button>
+    </div>
+    <h2 data-t="hub.friends"></h2>
+    <div class="card-box">
+      <div class="row"><input id="hub-friend" maxlength="6" autocapitalize="characters"><button id="hub-friend-add" data-t="hub.addFriend"></button></div>
+      <table id="hub-board" class="board-table"></table>
+    </div>
+    <div class="buttons center">
+      <button id="hub-push" data-t="hub.notify"></button>
+      <button id="hub-logout" data-t="auth.logout"></button>
+    </div>
+    <p id="hub-msg" class="msg"></p>
+    <button class="back link" data-t="auth.back"></button>
+  </section>
+
+  <!-- Online: lobi -->
+  <section id="lobby" class="screen paper-screen" hidden>
+    <header class="title"><h1 data-t="lobby.title"></h1></header>
+    <div class="code-box"><span id="lobby-code"></span><button id="lobby-copy" data-t="lobby.copy"></button></div>
+    <p class="small center-text" data-t="lobby.share"></p>
+    <ul id="lobby-players" class="list"></ul>
+    <h2 data-t="lobby.pick"></h2>
+    <div id="lobby-chars" class="picker"></div>
+    <div id="lobby-host" hidden>
+      <div class="row"><div class="seg" id="lobby-botlevel"></div><button id="lobby-addbot" data-t="lobby.addBot"></button></div>
+      <button id="lobby-start" class="primary big" data-t="lobby.start"></button>
+    </div>
+    <p id="lobby-wait" class="small center-text" data-t="lobby.waitHost"></p>
+    <p id="lobby-msg" class="msg"></p>
+    <button id="lobby-leave" class="link" data-t="lobby.leave"></button>
+  </section>
+
+  <!-- Kurallar -->
+  <section id="rules" class="screen" hidden>
+    <header class="title">
+      <h1 data-t="rules.title"></h1>
+    </header>
+    <div id="rules-list"></div>
+    <button id="rules-back" class="primary big" data-t="rules.back"></button>
+  </section>
+
+  <!-- Oyun -->
+  <section id="game" class="screen" hidden>
+    <header class="bar">
+      <button id="btn-menu" class="icon" aria-label="menu">☰</button>
+      <div id="turn"></div>
+      <button id="btn-view" class="icon" data-t="game.viewFlat"></button>
+      <button id="btn-log" class="icon" data-t="game.log"></button>
+      <button id="btn-notebook" class="icon" data-t="game.notebook"></button>
+    </header>
+
+    <div id="board"></div>
+    <div id="ticker" aria-live="polite"></div>
+    <div id="botbar" hidden><span data-t="game.botPlaying"></span><button id="btn-resume" class="primary" data-t="game.resume"></button></div>
+    <div id="tip" hidden><p id="tip-text"></p><button id="tip-skip" class="icon" data-t="tutorial.skip"></button></div>
+
+    <div class="actions">
+      <div id="die"></div>
+      <div class="action-main">
+        <p id="status"></p><span id="timer"></span>
+        <div class="buttons">
+          <button id="btn-roll" class="primary" data-t="game.roll" hidden></button>
+          <button id="btn-passage" data-t="game.passage" hidden></button>
+          <button id="btn-suggest" class="primary" data-t="game.suggest" hidden></button>
+          <button id="btn-accuse" class="danger" data-t="game.accuse" hidden></button>
+          <button id="btn-end" data-t="game.endTurn" hidden></button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="hand-title" data-t="game.myCards"></h3>
+    <div id="hand" class="hand"></div>
+
+    <aside id="notebook" class="drawer">
+      <header><h3 data-t="notebook.title"></h3><button class="close icon">✕</button></header>
+      <p class="hint" data-t="notebook.hint"></p>
+      <table id="notebook-table"></table>
+    </aside>
+
+    <aside id="log-panel" class="drawer">
+      <header><h3 data-t="game.log"></h3><button class="close icon">✕</button></header>
+      <ul id="log"></ul>
+    </aside>
+  </section>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <div id="modal-body"></div>
+      <div id="modal-buttons" class="buttons"></div>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+</body>
+</html>

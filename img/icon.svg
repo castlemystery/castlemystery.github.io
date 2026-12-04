@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#2b1d12"/>
+  <rect x="40" y="40" width="432" height="432" rx="70" fill="none" stroke="#e0b44c" stroke-width="10"/>
+  <!-- şato silueti -->
+  <path fill="#efe4cc" d="M126 392V220h28v-34h30v34h24v-62h26v-30h44v30h26v62h24v-34h30v34h28v172H300v-70a44 44 0 0 0-88 0v70Z"/>
+  <path fill="#2b1d12" d="M148 250h22v28h-22zM342 250h22v28h-22zM244 176h24v34h-24z"/>
+  <!-- büyüteç -->
+  <circle cx="352" cy="352" r="56" fill="none" stroke="#e0b44c" stroke-width="18"/>
+  <path d="M392 392l50 50" stroke="#e0b44c" stroke-width="26" stroke-linecap="round"/>
+</svg>
